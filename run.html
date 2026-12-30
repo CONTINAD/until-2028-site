@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Preview</title><script>
+// Runs the code somebody just had written. This page sits in a sandboxed frame: it can't reach the chat, the wallet or the server.
+addEventListener('message', function on(e) { if (e.source !== parent || typeof e.data?.code !== 'string') return; removeEventListener('message', on); const c = e.data.code; document.open(); document.write(c); document.close() })
+parent.postMessage('ready', '*')
+</script>
